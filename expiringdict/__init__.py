@@ -190,6 +190,9 @@ class ExpiringDict(OrderedDict):
         """ Return a new view of the dictionary's values. """
         raise NotImplementedError()
 
+    def copy(self):
+        return self.__class__(self.max_len, self.max_age, self)
+
     def __reduce__(self):
         reduced = self.__class__, (self.max_len, self.max_age, ('reduce_result', self.items_with_timestamp()))
         return reduced
