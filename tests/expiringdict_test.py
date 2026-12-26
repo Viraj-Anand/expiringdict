@@ -133,3 +133,10 @@ def test_reset_of_key_no_trim():
     d["b"] = "B"
 
     assert "a" in d
+def test_copy():
+    d = ExpiringDict(3, 10)
+    d["a"] = 1
+    c = d.copy()
+    eq_(c.items(), [("a", 1)])
+    eq_((c.max_len, c.max_age), (3, 10))
+    ok_(c is not d)
